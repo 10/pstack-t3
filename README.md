@@ -1,6 +1,6 @@
 # pstack for T3 Code
 
-pstack is an engineering skill library for coding agents. Lauren Tan ([poteto](https://x.com/poteto)) wrote it for Cursor: one mode skill that routes every task to a playbook, principles that ground each decision, and verification strict enough to parallelize with confidence. This repo ships it to [T3 Code](https://github.com/pingdotgg/t3code) as 59 skills that work in Claude Code and Codex threads alike, with every delegation running as a T3 child on the model you picked for that role.
+pstack is an engineering skill library for coding agents. Lauren Tan ([poteto](https://x.com/poteto)) wrote it for Cursor: one mode skill that routes every task to a playbook, principles that ground each decision, and verification strict enough to parallelize with confidence. This repo ships it to [T3 Code](https://github.com/pingdotgg/t3code) as 60 skills that work in Claude Code and Codex threads alike, with every delegation running as a T3 child on the model you picked for that role.
 
 ## Install
 
@@ -41,6 +41,7 @@ Codex threads run every skill as `$<name>` where this README and the skills writ
 | `/setup-pstack` | You want to pick which models pstack uses per role. |
 | `/in-your-own-words` | You want the agent to play back your goal and the problem before it starts. |
 | `/sharpen` | You want a prompt rewritten deeper, not bigger, before you send it. It returns the prompt and doesn't do the task. |
+| `/reframe` | You want the vocabulary experts use for what you’re building, examples from neighboring fields, and a rewrite of your description using those terms. |
 | `/how` | You want a walkthrough of how a subsystem works. |
 | `/why` | You want to know why something was built this way, from the commits and PR discussions that explain the decision. |
 | `/recall` | You're starting or resuming work and want your recent context rebuilt from your own threads. |
@@ -67,7 +68,7 @@ Codex threads run every skill as `$<name>` where this README and the skills writ
 | `/maintain-verification-skill` | Your verify skill's feature map has drifted from the app. |
 | `/create-formal-verification-skill` | You want a race, invariant, or other property that tests rarely reach formally verified, with a project-local skill to recheck it. |
 | `/maintain-formal-verification-skill` | The code a formal verification covers changed, and you want it back in line and each failure called drift or a bug. |
-| `/statechart` | You want how a system moves between states drawn as a chart checked by a TLA+ model, with the shortest path to each state that breaks a rule. |
+| `/statechart` | You want a TLA+ model or Lean 4 proof drawn as Mermaid charts, with the shortest path to each rule violation or proof gap. |
 | `/unslop-prose` | You're cleaning up writing. |
 | `/bro` | You want the last message restated in plain language. |
 | `/technical-writing` | Docs, RFCs, readmes, PR descriptions, commit messages. |
