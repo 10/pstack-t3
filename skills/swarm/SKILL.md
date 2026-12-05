@@ -26,7 +26,7 @@ Open a task list (your harness's task tool, or a checklist file at `~/.local/sta
 
 ## Phase B: Fan out
 
-Spawn all N workers in one turn as `delegate_task` children with `mode: "async"`, a `title` naming the slice or race arm, and the step 3 `target`, left unset for `auto` or `inherit-parent`. Children share your checkout, so parallel writers there own disjoint files and run no git commands. A worker that needs its own tree or branch is a `t3_thread_launch` thread with `workspaceStrategy: {"type":"worktree","baseRef":"<commit or branch>","branch":"<new branch>","startFromOrigin":false}`, `modelSelection: {"instanceId": ..., "model": ..., "options": ...}` from step 4, and the brief in `message`. Commit first, because uncommitted edits do not reach a new worktree. One writer per worktree or branch.
+Spawn all N workers in one turn as `delegate_task` children with `mode: "async"`, a `title` naming the slice or race arm, and the step 3 `target`, left unset for `auto` or `inherit-parent`. Children share your checkout, so parallel writers there own disjoint files and run no git commands. A worker that needs its own tree or branch is a `t3_thread_launch` thread with `workspaceStrategy: {"type":"worktree","baseRef":"<commit or branch>","branch":"<new branch>","startFromOrigin":false}`, `modelSelection: {"instanceId": ..., "model": ..., "options": ...}` from step 3, and the brief in `message`. Commit first, because uncommitted edits do not reach a new worktree. One writer per worktree or branch.
 
 When a worker must start from a non-default branch, launch it as a `t3_thread_launch` thread with that branch as `baseRef`.
 
