@@ -34,7 +34,7 @@ Tool scope, from the T3 tool contracts:
 - A `delegate_task` child cannot call `watch_pull_request`: its parent thread owns the PR. A `t3_thread_launch` thread is top-level and can watch. `watch_pull_request` and `unwatch_pull_request` take an optional `threadId`, so a root can arm or clear a watch for an owner thread.
 - A watch wakes the thread when a check fails, the required checks pass, someone else comments or reviews, or the branch starts to conflict. It ends when the PR merges or closes (a merge ends the watch without a wake), when its thread settles or is archived, or on `unwatch_pull_request`. A wake is news, not a merge decision.
 - `link_pull_request` links to the calling thread.
-- Schedules persist until deleted. `update_scheduled_task` with `enabled: false` pauses one.
+- Schedules persist until deleted. `schedule_task` with the task's `scheduledTaskId` and `enabled: false` pauses one, and `enabled: true` resumes it.
 
 ## Skills, paths and briefs
 
@@ -100,9 +100,9 @@ interrogate reviewers: <entry>, <entry>, <entry>
 | `gt` (Graphite) stack bookkeeping | `list_thread_pull_requests` (any `threadId`) for stack order and branches, `gh pr view` for head SHAs and state. `gh` is the forge. |
 | A run's built-in PR tool, `draft: false` | `gh pr create` (ready unless the playbook says draft), then `link_pull_request` with the URL at once, for every layer. `link_pull_request` links to the calling thread, so a child that opens a PR links it and reports the URL, and the parent links it too. `unwatch_pull_request` before handing a PR back to the user. |
 | Origin forge (`origin pr ...`, `command -v origin`) | `gh` only. |
-| `agent-transcripts/*.jsonl`, `~/.cursor/projects/...` | `t3_thread_search` to find threads (a bounded hint, not an index), `t3_thread_list` (with `includeSubagents`, paged by `cursor`) to enumerate, `t3_thread_read` for a timeline: `view: "activity"` includes tool calls, follow `nextPosition` until `hasMore` is false, and recover a truncated item with `itemId` plus `textOffset`. `t3_thread_list` has no worktree field; `t3_thread_read` returns `thread.worktreePath`. |
+| `agent-transcripts/*.jsonl`, `~/.cursor/projects/...` | `t3_thread_search` to find threads (a bounded hint, not an index), `t3_thread_list` (with `includeSubagents`, paged by `cursor`) to enumerate, `t3_thread_read` for a timeline: `view: "activity"` includes tool calls, it pages newest first, so read from the start with `afterPosition: -1` and follow `nextPosition` until `hasMore` is false, and recover a truncated item with `itemId` plus `textOffset`. `t3_thread_list` has no worktree field; `t3_thread_read` returns `thread.worktreePath`. |
 | Cursor restart, "local agents are dead" | Threads, delegated tasks, schedules and PR watches persist across T3 restarts. Reattach with `t3_thread_list`, `task_status` and `list_thread_pull_requests`. |
-| `AskQuestion` | Ask plainly in the thread. Questions pending in other threads: `t3_pending_request_list`, `t3_pending_request_read`, `t3_pending_request_respond`. |
+| `AskQuestion` | Ask plainly in the thread. Questions pending in other threads: `t3_pending_request` with `action` `list`, `read` or `respond`. |
 | Cursor's todo list ("open a todolist") | The harness's task list (Claude Code's task tools, Codex's plan tool). Without one, a checklist file at `~/.local/state/pstack/checklists/<repo>-<branch>.md`. |
 | `control-ui`, `control-cli` (`cursor-team-kit`) | The project's own verification skill if it has one (see `create-verification-skill`). Otherwise `preview_*` for web UIs (`preview_recording_start` / `preview_recording_stop` for video), `device_*` for iOS and Android simulators, and the shell for CLIs and TUIs. |
 | `deslop` from `cursor-team-kit` | The bundled `deslop` skill (`skills/deslop/`). |
