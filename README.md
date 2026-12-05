@@ -1,6 +1,6 @@
 # pstack for T3 Code
 
-pstack is an engineering skill library for coding agents. Lauren Tan ([poteto](https://x.com/poteto)) wrote it for Cursor: one mode skill that routes every task to a playbook, principles that ground each decision, and verification strict enough to parallelize with confidence. This repo ships it to [T3 Code](https://github.com/pingdotgg/t3code) as 60 skills that work in Claude Code and Codex threads alike, with every delegation running as a T3 child on the model you picked for that role.
+pstack is an engineering skill library for coding agents. Lauren Tan ([poteto](https://x.com/poteto)) wrote it for Cursor: one mode skill that routes every task to a playbook, principles that ground each decision, and verification strict enough to parallelize with confidence. This repo ships it to [T3 Code](https://github.com/pingdotgg/t3code) as 61 skills that work in Claude Code and Codex threads alike, with every delegation running as a T3 child on the model you picked for that role.
 
 ## Install
 
@@ -56,6 +56,7 @@ Codex threads run every skill as `$<name>` where this README and the skills writ
 | `/make-bot-ui` | You want a page whose buttons wake a T3 thread over a webhook. |
 | `/reflect` | A long task landed and you want the recipe captured as a skill edit. |
 | `/correct` | You keep correcting agents for the same mistakes and want each fixed at the highest level that works. |
+| `/no-prose` | You want to cut agent-facing markdown bloat: enforceable rules become code and checks, and prose that fails blinded ablation goes. |
 | `/teach` | You want to actually understand a change or subsystem. |
 | `/tdd` | You're fixing a bug and there's a cheap local test path. |
 | `/benchmark-checklist` | You measured a speedup or regression and need to vet the number. |
