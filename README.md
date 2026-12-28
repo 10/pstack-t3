@@ -82,6 +82,7 @@ The 24 `principle-*` skills are indexed inside `poteto-mode` and read by the oth
 - The model config is a plain file at `~/.config/pstack/pstack-models.md` instead of a Cursor rule.
 - `watch-pr` gives a one-shot verdict. T3's PR watch does the waiting.
 - `deslop` is bundled from `cursor-team-kit`. The `poteto-agent` and Comment Sicko briefs live in the skills that use them.
+- Model guidance names Opus 5.6 where upstream names Opus 5.5. Keep 5.6 when syncing until upstream moves.
 - Not ported: the benny Slack automations, the Cursor guide in `docs/`, and the Cursor plugin manifest.
 
 ## Staying current with upstream
